@@ -66,6 +66,40 @@ def home():
 
     return render_template('index.html')
 
+@app.route('/submittodoitem', methods=['POST'])
+def submit_todo_item():
+
+
+    data = request.get_json(silent=True) or request.form
+
+    item_name = data.get('itemName', '').strip()
+    item_description = data.get('itemDescription', '').strip()
+
+    if not item_name or not item_description:
+        return jsonify({
+            "error": "Item Name and Item Description are required"
+        }), 400
+
+    try:
+        todo_item = {
+            "itemName": item_name,
+            "itemDescription": item_description
+        }
+
+        result = db["todo_items"].insert_one(todo_item)
+
+        return jsonify({
+            "message": "To-Do item submitted successfully",
+            "itemId": str(result.inserted_id)
+        }), 201
+
+    except Exception as e:
+        app.logger.exception("To-Do submission failed")
+
+        return jsonify({
+            "error": "Unable to save To-Do item"
+        }), 500
+
 
 @app.route('/success')
 def success():
