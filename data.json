@@ -2,10 +2,7 @@
     {
         "id": 1,
         "name": "Mukund",
-<<<<<<< HEAD
-=======
         "course": "Python Bash",
->>>>>>> Mukund_new
         "college": "NIMS University",
         "year": 2027
     },
