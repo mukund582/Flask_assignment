@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0 20px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>My To-Do List</h1>
+
+        <form action="/submittodoitem" method="POST">
+
+            <label>Item Name</label>
+            <input type="text"
+                   name="itemName"
+                   placeholder="Enter item name"
+                   required>
+
+            <label for="itemId">Item ID:</label>
+            <input type="text" id="itemId" name="itemId" required>
+
+            <label for="itemId">Item ID:</label>
+            <input type="text" id="itemId" name="itemId" required>
+
+            <label for="itemUUID">Item UUID:</label>
+            <input type="text" id="itemUUID" name="itemUUID" required>
+
+            <label for="itemHash">Item Hash:</label>
+            <input type="text" id="itemHash" name="itemHash" required>
+
+            <label>Item Description</label>
+            <textarea name="itemDescription"
+                      placeholder="Enter description"
+                      required></textarea>
+
+            <button type="submit">Submit Item</button>
+
+        </form>
+    </div>
+</body>
+</html>
+

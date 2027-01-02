@@ -1,4 +1,4 @@
 Flask
 pymongo
 dnspython
-python-dotenv
+python-dotenvpython-dotenv
